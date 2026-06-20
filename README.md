@@ -1,59 +1,92 @@
-# AplicacionVideojuegos
+# 🎮 GameShelf
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+Catálogo de videojuegos desarrollado con **Angular**, donde puedes explorar una colección de juegos, buscarlos por nombre, cambiar entre vista de lista y vista de cuadrícula, y guardar tus favoritos de forma persistente.
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![SCSS](https://img.shields.io/badge/SCSS-CC6699?logo=sass&logoColor=white)
 
-To start a local development server, run:
+## 📸 Capturas
+
+**Vista lista con favoritos**
+![Catálogo y favoritos](screenshots/catalogo-y-favoritos.png)
+
+**Vista cuadrícula (grid)**
+![Vista grid](screenshots/vista-grid.png)
+
+**Estado vacío de favoritos**
+![Sin favoritos](screenshots/lista-favoritos-vacia.png)
+
+## ✨ Funcionalidades
+
+- 🔍 **Buscador en tiempo real** por nombre de juego
+- 🗂️ **Doble vista** — alterna entre vista de lista detallada y vista de cuadrícula
+- ❤️ **Sistema de favoritos** — añade y elimina juegos de tu lista personal
+- 💾 **Persistencia** — tus favoritos se mantienen aunque recargues la página
+- 🔢 **Contador de favoritos** visible en el menú de navegación
+
+## 🛠️ Tecnologías
+
+- **Angular 21** — framework principal
+- **TypeScript** — tipado estático
+- **SCSS** — estilos con preprocesador
+- **RxJS** — gestión reactiva (Angular core)
+- **LocalStorage API** — persistencia de datos en el navegador
+
+## 🚀 Instalación y ejecución en local
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/EffyCarsfleitz/GameShelf.git
+cd GameShelf
+```
+
+Instala las dependencias:
+
+```bash
+npm install
+```
+
+Levanta el servidor de desarrollo:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre tu navegador en `http://localhost:4200`
 
-## Code scaffolding
+## 📂 Estructura del proyecto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+```
+src/app/
+├── lista-videojuegos/    # Catálogo principal con buscador y vistas
+├── lista-favoritos/      # Lista de juegos favoritos
+├── tarjeta/               # Componente reutilizable de tarjeta de juego
+├── menu/                  # Navegación principal
+├── main/                  # Contenedor de catálogo + favoritos
+├── services/
+│   └── favorito.ts        # Lógica de favoritos y persistencia
+├── Model/
+│   └── dataGame.ts         # Interfaz de datos de un videojuego
+├── app-module.ts           # Módulo raíz de la aplicación
+└── app-routing-module.ts   # Configuración de rutas
 
-```bash
-ng generate component component-name
+src/assets/
+└── mockGame.ts              # Datos de los videojuegos del catálogo
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🗺️ Próximas mejoras
 
-```bash
-ng generate --help
-```
+- [ ] Modo claro / oscuro
+- [ ] Lista de reproducción musical para acompañar la navegación por el catálogo
 
-## Building
+## 👩‍💻 Autora
 
-To build the project run:
+Desarrollado por **Elisabeth Carmona Balaguer**
 
-```bash
-ng build
-```
+[GitHub](https://github.com/EffyCarsfleitz) · [LinkedIn](https://www.linkedin.com/in/elisabeth-carmona-balaguer-34306522a/)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+⭐ Si te ha gustado el proyecto, ¡no olvides dejar una estrella!
