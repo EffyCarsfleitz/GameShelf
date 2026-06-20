@@ -1,0 +1,164 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: min(820px, 100%);
+    margin: 0 auto;
+
+    background: #0f1923;
+    border: 1px solid rgba(0, 200, 255, 0.08);
+    border-left: 3px solid rgba(0, 200, 255, 0.15);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, border-left-color 0.3s ease;
+
+    &:hover {
+        border-color: rgba(0, 200, 255, 0.25);
+        border-left-color: #00c8ff;
+        box-shadow: 0 0 24px rgba(0, 200, 255, 0.08), -2px 0 12px rgba(0, 200, 255, 0.15);
+
+        img {
+            transform: scale(1.04);
+            filter: brightness(1.1);
+            box-shadow: 0 0 16px rgba(0, 200, 255, 0.2);
+        }
+    }
+
+    &.favorito {
+        border-color: rgba(140, 80, 255, 0.3);
+        border-left-color: #8c50ff;
+        box-shadow: 0 0 16px rgba(140, 80, 255, 0.1), -2px 0 10px rgba(140, 80, 255, 0.2);
+    }
+
+    img {
+        width: 150px;
+        height: 150px;
+        flex-shrink: 0;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+        transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .nombre {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #e8f0fe;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .lanzamiento {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #5b8aff;
+        font-style: italic;
+    }
+
+    .etiquetas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.2rem;
+    }
+
+    .genero,
+    .desarrolladora {
+        display: inline-block;
+        padding: 0.15rem 0.55rem;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .genero {
+        background: rgba(0, 200, 255, 0.1);
+        color: #00c8ff;
+        border: 1px solid rgba(0, 200, 255, 0.25);
+    }
+
+    .desarrolladora {
+        background: rgba(140, 80, 255, 0.1);
+        color: #a78bfa;
+        border: 1px solid rgba(140, 80, 255, 0.25);
+    }
+
+    .descripcion {
+        margin: 0.2rem 0 0 0;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        color: #8899aa;
+    }
+
+    .btn-accion {
+        align-self: flex-end;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.9rem;
+        border: 1px solid rgba(0, 200, 255, 0.3);
+        border-radius: 8px;
+        background: rgba(0, 200, 255, 0.07);
+        color: #00c8ff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        min-width: 100px;
+        justify-content: center;
+
+        &:hover:not(:disabled) {
+            background: rgba(0, 200, 255, 0.15);
+            box-shadow: 0 0 12px rgba(0, 200, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        &:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        &:disabled {
+            border-color: rgba(140, 80, 255, 0.3);
+            background: rgba(140, 80, 255, 0.07);
+            color: #a78bfa;
+            cursor: default;
+        }
+
+        .icono {
+            font-size: 0.9rem;
+        }
+    }
+
+    @keyframes fadeSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    :host {
+        animation: fadeSlideIn 0.35s ease both;
+    }
+}

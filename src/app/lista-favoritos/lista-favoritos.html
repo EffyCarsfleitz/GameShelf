@@ -1,0 +1,22 @@
+<div class="wrapper">
+    <h1 class="title">{{title}}</h1>
+    <ng-container *ngIf="listaFavoritos.length > 0; else emptyList">
+
+        <div *ngFor="let item of listaFavoritos; let i = index" class="juegos-container">
+            <app-tarjeta
+                [item]="item"
+                [indice]="i"
+                modo="favoritos"
+                (accion)="clickremoveFavorito($event.item, $event.indice)">
+            </app-tarjeta>
+        </div>
+
+    </ng-container>
+    <ng-template #emptyList>
+        <div class="empty">
+            <span class="empty-icon">♡</span>
+            <p class="empty-title">Aún no tienes favoritos</p>
+            <p class="empty-sub">Marca juegos del catálogo para verlos aquí</p>
+        </div>
+    </ng-template>
+</div>

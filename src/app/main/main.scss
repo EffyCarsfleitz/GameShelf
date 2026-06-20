@@ -1,0 +1,30 @@
+.wrapper {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+
+    .panel {
+        flex: 1 1 0;
+        background: #0a1628;
+        border: 1px solid rgba(0, 200, 255, 0.08);
+        border-radius: 12px;
+        padding: 1rem;
+        height: 85vh;
+        overflow-y: auto;
+
+        /* Scrollbar personalizada */
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(0, 200, 255, 0.2);
+            border-radius: 10px;
+        }
+    }
+}

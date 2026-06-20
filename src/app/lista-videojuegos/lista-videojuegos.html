@@ -1,0 +1,56 @@
+<div class="wrapper">
+    <h1 class="title">{{title}}</h1>
+
+    <div class="controles">
+        <input
+            class="buscador"
+            type="text"
+            placeholder="Buscar juego..."
+            [(ngModel)]="busqueda">
+
+        <div class="vista-botones">
+            <button [class.active]="vista === 'lista'" (click)="vista = 'lista'">☰</button>
+            <button [class.active]="vista === 'grid'" (click)="vista = 'grid'">⊞</button>
+        </div>
+    </div>
+
+    <ng-container *ngIf="juegosFiltrados.length > 0; else emptyList">
+
+        <!-- VISTA LISTA -->
+        <div *ngIf="vista === 'lista'">
+            <div *ngFor="let item of juegosFiltrados; let i = index" class="juegos-container">
+                <app-tarjeta
+                    [item]="item"
+                    [indice]="i"
+                    modo="catalogo"
+                    (accion)="clickAddFavorito($event.item, $event.indice)">
+                </app-tarjeta>
+            </div>
+        </div>
+
+        <!-- VISTA GRID -->
+        <div *ngIf="vista === 'grid'" class="grid-container">
+            <div *ngFor="let item of juegosFiltrados; let i = index" class="grid-card"
+                [class.favorito]="item.favorito">
+                <img [src]="item.imagenJuego" [alt]="item.nombreJuego">
+                <div class="grid-info">
+                    <h3>{{ item.nombreJuego }}</h3>
+                    <span class="genero">{{ item.genero }}</span>
+                    <button class="btn-accion" (click)="clickAddFavorito(item, i)"
+                        [disabled]="item.favorito">
+                        {{ item.favorito ? '❤ Añadido' : '♡ Favorito' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </ng-container>
+
+    <ng-template #emptyList>
+        <div class="empty">
+            <span class="empty-icon">🎮</span>
+            <p class="empty-title">No se encontraron juegos</p>
+            <p class="empty-sub">Prueba con otro nombre</p>
+        </div>
+    </ng-template>
+</div>

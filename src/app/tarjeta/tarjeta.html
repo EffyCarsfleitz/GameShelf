@@ -1,0 +1,30 @@
+<div class="tarjeta" [ngClass]="{'favorito': item.favorito}">
+
+    <img [src]="item.imagenJuego" [alt]="item.nombreJuego">
+
+    <div class="info">
+
+        <h3 class="nombre">{{ item.nombreJuego }}</h3>
+        <p class="lanzamiento">{{ item.lanzamiento }}</p>
+
+        <div class="etiquetas">
+            <span class="genero">{{ item.genero }}</span>
+            <span class="desarrolladora">{{ item.desarrolladora }}</span>
+        </div>
+
+        <p class="descripcion">{{ item.descripcion }}</p>
+
+        <button class="btn-accion" (click)="clickAccion()"
+            [disabled]="modo === 'catalogo' && item.favorito">
+
+            <span class="icono">
+                {{ modo === 'favoritos' ? '🗑' : item.favorito ? '❤' : '♡' }}
+            </span>
+
+            {{ modo === 'favoritos' ? 'Eliminar' : item.favorito ? 'Añadido' : 'Favorito' }}
+
+        </button>
+
+    </div>
+
+</div>

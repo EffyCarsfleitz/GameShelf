@@ -1,0 +1,9 @@
+<div class="wrapper">
+   <div class="panel">
+     <app-lista-videojuegos [listaJuegos]="listaJuegos" (addFavorito)="addGameToFavourite($event)"></app-lista-videojuegos>
+   </div>
+
+   <div class="panel">
+    <app-lista-favoritos [listaFavoritos]="favouriteList" (delFavorito)="removeGameFromFvavourite($event)"></app-lista-favoritos>
+   </div>
+</div>

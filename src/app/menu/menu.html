@@ -1,0 +1,12 @@
+<nav class="menu">
+    <span class="logo">🎮 GameShelf</span>
+    <ul>
+        <li>
+            <a routerLink="/juegos" routerLinkActive="active">Catálogo</a>
+        </li>
+    </ul>
+
+    <div class="favoritos-badge" *ngIf="totalFavoritos > 0">
+        ♡ {{ totalFavoritos }} {{ totalFavoritos === 1 ? 'favorito' : 'favoritos' }}
+    </div>
+</nav>

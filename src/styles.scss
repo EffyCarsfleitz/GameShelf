@@ -1,0 +1,45 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    background-color: #070d1a;
+    color: #e8f0fe;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+
+    /* Textura de puntos */
+    background-image: radial-gradient(
+        rgba(0, 200, 255, 0.07) 1px,
+        transparent 1px
+    );
+    background-size: 28px 28px;
+}
+
+/* Scrollbar global */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #070d1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 200, 255, 0.2);
+    border-radius: 10px;
+
+    &:hover {
+        background: rgba(0, 200, 255, 0.4);
+    }
+}
+
+/* Selección de texto */
+::selection {
+    background: rgba(0, 200, 255, 0.2);
+    color: #e8f0fe;
+}
